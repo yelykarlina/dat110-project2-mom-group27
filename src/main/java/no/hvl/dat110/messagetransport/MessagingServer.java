@@ -15,9 +15,10 @@ public class MessagingServer {
 			this.welcomeSocket = new ServerSocket(port);
 			
 		} catch (IOException ex) {
-			
-			System.out.println("Messaging server: " + ex.getMessage());
-			ex.printStackTrace();
+			if (welcomeSocket != null && !welcomeSocket.isClosed()) {
+				System.out.println("Messaging server: " + ex.getMessage());
+				ex.printStackTrace();
+			}
 		}
 	}
 

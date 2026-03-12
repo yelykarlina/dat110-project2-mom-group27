@@ -29,6 +29,12 @@ public class Broker extends Stopable {
 		
 	}
 	
+	public void stopBroker() {
+		server.stop();
+		dispatcher.doStop();
+		super.doStop();
+	}
+	
 	@Override
 	public void doProcess() {
 					
@@ -40,13 +46,15 @@ public class Broker extends Stopable {
 			
 			waitConnect(connection);
 		
+			if (connection != null) {
+				waitConnect(connection);
+			}
+			
 			if (stopable) {
-				
 				maxaccept--;
-				
-				if (maxaccept < 1) {
 					
-					super.doStop();
+				if (maxaccept < 1) {
+					stopBroker();
 				}
 			}
 	}

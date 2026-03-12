@@ -12,10 +12,9 @@ public class DisplayDevice {
 	public static void main (String[] args) {
 		
 		System.out.println("Display starting ...");
-		
-		// TODO - START
 				
 		// create a client object and use it to
+		Client client = new Client("display", Common.BROKERHOST, Common.BROKERPORT);
 		
 		// - connect to the broker - use "display" as the username
 		// - create the temperature topic on the broker
@@ -24,11 +23,25 @@ public class DisplayDevice {
 		// - unsubscribe from the topic
 		// - disconnect from the broker
 		
-		// TODO - END
+		if (client.connect()) {
+			
+			client.createTopic(Common.TEMPTOPIC);
+			client.subscribe(Common.TEMPTOPIC);
+			
+			for (int i = 0; i < COUNT; i++) {
+				Message msg = client.receive();
+				
+				if (msg instanceof PublishMsg) {
+					PublishMsg pmsg = (PublishMsg) msg;
+					System.out.println("DISPLAY: temperature = " + pmsg.getMessage());
+				}
+			}
+			
+			client.unsubscribe(Common.TEMPTOPIC);
+			client.disconnect();
+		}
 		
 		System.out.println("Display stopping ... ");
-		
-		throw new UnsupportedOperationException(TODO.method());
-		
+				
 	}
 }
